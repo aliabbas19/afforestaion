@@ -186,7 +186,7 @@ $top_posts = $top_stmt->fetchAll(PDO::FETCH_ASSOC);
                             </button>
                         </div>
 
-                        <div class="like-message" style="margin-top: 8px; color: #6dbe47;"></div>
+                        <div class="like-message" style="margin-top: 8px; color: #6dbe47; display:none;"></div>
 
                         <div class="game-comment-form">
                             <form action="add_comment.php" method="POST">
@@ -238,51 +238,51 @@ $top_posts = $top_stmt->fetchAll(PDO::FETCH_ASSOC);
     </section>
 
     <script>
-        async function likePost(postId) {
-            const postBox = document.getElementById(`post-${postId}`);
-            const likeCountEl = postBox.querySelector('.like-count');
-            const messageEl = postBox.querySelector('.like-message');
-            const likeBtn = postBox.querySelector('.likes');
+async function likePost(postId) {
+    const postBox = document.getElementById(`post-${postId}`);
+    const likeCountEl = postBox.querySelector('.like-count');
+    const messageEl = postBox.querySelector('.like-message');
+    const likeBtn = postBox.querySelector('.likes');
 
-            likeBtn.disabled = true; // disable button to prevent double click
-            messageEl.textContent = ''; // clear previous message
+    likeBtn.disabled = true;
+    messageEl.textContent = '';
+    messageEl.style.display = 'none'; // Hide initially
 
-            try {
-                const response = await fetch('like_post.php', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-                    body: `post_id=${postId}`
-                });
+    try {
+        const response = await fetch('like_post.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: `post_id=${postId}`
+        });
 
-                const data = await response.json();
+        const data = await response.json();
 
-                if (data.success) {
-                    // Update like count
-                    likeCountEl.textContent = data.new_likes;
+        if (data.success) {
+            likeCountEl.textContent = data.new_likes;
 
-                    // Update user water drops display globally
-                    const waterDropsEl = document.querySelector('.user-water-drop');
-                    if (waterDropsEl && data.user_drops !== undefined) {
-                        waterDropsEl.textContent = `قطرات الماء: ${data.user_drops}`;
-                    }
-
-                    // Show success message (green color)
-                    messageEl.style.color = 'green';
-                    messageEl.textContent = 'تم تسجيل إعجابك بنجاح!';
-                } else {
-                    // Show error message (red color)
-                    messageEl.style.color = '#6dbe47';
-                    messageEl.textContent = data.message;
-                }
-
-            } catch (error) {
-                console.error('Error:', error);
-                messageEl.style.color = 'red';
-                messageEl.textContent = 'حدث خطأ في الاتصال بالخادم.';
-            } finally {
-                likeBtn.disabled = false;
+            const waterDropsEl = document.querySelector('.user-water-drop');
+            if (waterDropsEl && data.user_drops !== undefined) {
+                waterDropsEl.textContent = `قطرات الماء: ${data.user_drops}`;
             }
+
+            messageEl.style.color = '#6dbe47'; // green
+            messageEl.textContent = 'تم تسجيل إعجابك بنجاح!';
+            messageEl.style.display = 'block';
+        } else {
+            messageEl.style.color = '#6dbe47'; // red error
+            messageEl.textContent = data.message;
+            messageEl.style.display = 'block';
         }
+
+    } catch (error) {
+        console.error('Error:', error);
+        messageEl.style.color = 'red';
+        messageEl.textContent = 'حدث خطأ في الاتصال بالخادم.';
+        messageEl.style.display = 'block';
+    } finally {
+        likeBtn.disabled = false;
+    }
+}
 
 </script>
 

@@ -37,14 +37,6 @@ CREATE TABLE `campaigns` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `campaigns`
---
-
-INSERT INTO `campaigns` (`id`, `title`, `description`, `city`, `area`, `image_path`, `created_at`) VALUES
-(2, 'hffjfjf', 'kdfkvmfkf', 'كربلاء', 'طوريج', 'uploads/campaigns/1744655144_photo_2024-11-10_11-06-57.jpg', '2025-04-14 18:25:44'),
-(3, 'شمه', 'شمه', 'كربلاء', 'فريحه', 'uploads/campaigns/1744656934_CS1 INT.png', '2025-04-14 18:55:34');
-
 -- --------------------------------------------------------
 
 --
@@ -57,13 +49,6 @@ CREATE TABLE `campaign_registrations` (
   `campaign_id` int(11) DEFAULT NULL,
   `registered_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `campaign_registrations`
---
-
-INSERT INTO `campaign_registrations` (`id`, `user_id`, `campaign_id`, `registered_at`) VALUES
-(1, 6, 2, '2025-04-15 03:03:52');
 
 -- --------------------------------------------------------
 
@@ -78,15 +63,6 @@ CREATE TABLE `donations` (
   `tree_type` varchar(100) DEFAULT NULL,
   `donated_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `donations`
---
-
-INSERT INTO `donations` (`id`, `user_id`, `city`, `tree_type`, `donated_at`) VALUES
-(1, 6, 'kerbala', 'Tree1', '2025-04-15 08:46:01'),
-(2, 6, 'kerbala', 'Tree1', '2025-04-15 13:01:07'),
-(3, 6, 'kerbala', 'Tree1', '2025-04-15 13:02:04');
 
 -- --------------------------------------------------------
 
@@ -129,13 +105,6 @@ CREATE TABLE `game_posts` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `game_posts`
---
-
-INSERT INTO `game_posts` (`id`, `user_id`, `image_path`, `description`, `created_at`) VALUES
-(1, 6, 'uploads/game_posts/1744723581_CS1 INT.png', '7تعغغغ', '2025-04-15 13:26:21');
-
 -- --------------------------------------------------------
 
 --
@@ -155,17 +124,6 @@ CREATE TABLE `users` (
   `water_drops` int(11) DEFAULT 25
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `users`
---
-
-INSERT INTO `users` (`id`, `full_name`, `email`, `password`, `phone`, `country`, `city`, `created_at`, `avatar_path`, `water_drops`) VALUES
-(2, 'ali', 'aliabbas@gmail.com', '$2y$10$Stj/MMXuIosZHdGZxzX8ueMyDTdO1S7lfOBYpY7QZdRsOAiKq6kq2', '55765776', 'العراق', 'البصرة', '2025-04-12 19:23:58', 'uploads/avatars/1744485838_i413761v2n1_cdp_output.png', 25),
-(3, 'asd', 'asd@gmail.com', '$2y$10$.C.bT.5rNIBp/t/f8uzprufdW6JxWWwEpUV6eXkkGTRzjFV72Tv72', '4785755854', 'العراق', 'بغداد', '2025-04-13 04:10:24', 'uploads/avatars/1744517424_i413701v3n1_image-nss-3_5_2.png', 25),
-(4, 'fgh', 'fgh@gmail.com', '$2y$10$jB53tiCheU9k9Du5CQWo4.oidFYhdXFbNQn7HIrBu8MDYWjvw8EVS', '56777', 'العراق', 'بغداد', '2025-04-13 04:18:56', 'uploads/avatars/1744517936_fb730240-faf9-4b6e-9834-32e311d38b24.png', 25),
-(5, 'zxc', 'zxc@gmail.com', '$2y$10$RyzXVxlWkCBjxKfVJ6lbquYT/38RTWsvBq2z9yUw5/eSUHd0ErQZC', '467458', 'العراق', 'بغداد', '2025-04-13 12:14:01', 'uploads/avatars/1744546441_i413701v3n1_image-nss-3_5_2.png', 25),
-(6, 'qwe', 'qwe@gmail.com', '$2y$10$/BJrwtpbnljnnWQYLqQTD.gPwbJR.MdHTVe6Gj/sZM11hndAW9UdC', '56766', 'العراق', 'بغداد', '2025-04-13 12:46:19', 'uploads/avatars/1744548379_i413701v3n1_image-nss-3_5_2.png', 25);
-
 -- --------------------------------------------------------
 
 --
@@ -179,14 +137,6 @@ CREATE TABLE `volunteers` (
   `campaign_id` int(11) DEFAULT NULL,
   `joined_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `volunteers`
---
-
-INSERT INTO `volunteers` (`id`, `user_id`, `city`, `campaign_id`, `joined_at`) VALUES
-(3, 6, NULL, 3, '2025-04-14 19:46:49'),
-(4, 6, NULL, 2, '2025-04-14 20:07:27');
 
 --
 -- Indexes for dumped tables
@@ -259,19 +209,19 @@ ALTER TABLE `volunteers`
 -- AUTO_INCREMENT for table `campaigns`
 --
 ALTER TABLE `campaigns`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `campaign_registrations`
 --
 ALTER TABLE `campaign_registrations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `donations`
 --
 ALTER TABLE `donations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `game_comments`
@@ -289,19 +239,19 @@ ALTER TABLE `game_likes`
 -- AUTO_INCREMENT for table `game_posts`
 --
 ALTER TABLE `game_posts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `volunteers`
 --
 ALTER TABLE `volunteers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables
